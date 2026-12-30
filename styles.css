@@ -1,0 +1,42 @@
+/* apparence generale*/
+.stApp{color:blue;
+}
+.stAppViewContainer{
+background-color:#F8F9FA;}
+.stMainBlockContainer{background-color:azure;}
+/* le logo*/
+[data-testid="stSidebarLogo"]{height:4rem;
+max-width: 100%;}
+/*apparence des boutons*/
+.st-key-commencer1 button{background-color: aqua;}
+.st-key-commencer2 button{background-color: aqua;}
+
+.st-key-analyse11 button{background-color: aqua;}
+.st-key-analyse12 button{background-color: aqua;}
+.st-key-analyse21 button{background-color: aqua;}
+
+/*Boutons survoles*/
+
+.st-key-commencer1 button:hover{background-color:greenyellow;}
+.st-key-commencer2 button:hover{background-color:greenyellow;}
+
+/*Boutons actives*/
+
+.st-key-commencer1 button:active{background-color:blueviolet}
+.st-key-commencer2 button:active{background-color:blueviolet}
+
+
+.st-key-analyse11 button:hover{background-color:greenyellow;}
+.st-key-analyse12 button:hover{background-color:greenyellow;}
+.st-key-analyse21 button:hover{background-color:greenyellow;}
+
+.st-key-analyse21 button:active{background-color:blueviolet}
+.st-key-analyse11 button:active{background-color:blueviolet}
+.st-key-analyse12 button:active{background-color:blueviolet}
+
+/*Concernant la sidebar*/
+.stSidebar[data-collapsed="false"]{
+    max-width: 250px;
+    min-width: 250px;
+    background-color: aquamarine;
+}
