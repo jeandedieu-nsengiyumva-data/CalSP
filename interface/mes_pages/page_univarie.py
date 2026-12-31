@@ -2,7 +2,7 @@ import streamlit as st
 import matplotlib.pyplot as plt
 from validation.validateur_univariee import serie_brute,serie_unique,quali_brute
 from moteur.calcul_univariee import destd_brute,destd_unique,quali_freq_brute
-from moteur.graphiques import brute_bar
+from moteur.graphiques import brute_bar,eff_bar
 #FONCTIONS UTILES
 def aller_vers_output():
     st.session_state["navigation"]="Output"
@@ -10,6 +10,8 @@ def aller_vers_output():
 def actualiser_etat1():
     st.session_state["univarie"]["quantitative"]["colonne1"]["bouton_lancer"]=False
     st.session_state["univarie"]["quantitative"]["colonne2"]["bouton_analyser"]=False
+    st.session_state["univarie"]["quantitative"]["sous_onglet1"]["afficher"]=False
+    st.session_state["univarie"]["quantitative"]["sous_onglet2"]["afficher"]=False
 
 def actualiser_etat2():
     st.session_state["univarie"]["qualitative"]["column2"]["analyse_qualitative"]=False
@@ -51,6 +53,18 @@ if "bouton_lancer" not in st.session_state["univarie"]["quantitative"]["colonne1
     st.session_state["univarie"]["quantitative"]["colonne1"]["bouton_lancer"]=False
 if "bouton_analyser" not in st.session_state["univarie"]["quantitative"]["colonne2"]:
     st.session_state["univarie"]["quantitative"]["colonne2"]["bouton_analyser"]=False
+
+if "sous_onglet1" not in st.session_state["univarie"]["quantitative"]:
+    st.session_state["univarie"]["quantitative"]["sous_onglet1"]={}
+if "afficher" not in st.session_state["univarie"]["quantitative"]["sous_onglet1"]:
+    st.session_state["univarie"]["quantitative"]["sous_onglet1"]["afficher"]=False
+
+if "sous_onglet2" not in st.session_state["univarie"]["quantitative"]:
+    st.session_state["univarie"]["quantitative"]["sous_onglet2"]={}
+if "afficher" not in st.session_state["univarie"]["quantitative"]["sous_onglet2"]:
+    st.session_state["univarie"]["quantitative"]["sous_onglet2"]["afficher"]=False
+
+
   
    #-onglet2
 if "analyse_qualitative" not in st.session_state["univarie"]["qualitative"]["column2"]:
@@ -106,12 +120,14 @@ with onglet1:
                                             valeur=st.checkbox(type_de_mesure[mesure])
                                             table_bouleene[mesure]=valeur
                                         if st.form_submit_button("Valider",width="stretch"):
-                                            with partie2:
-                                                for i in range(len(type_de_mesure)):
-                                                    if table_bouleene[i]:
-                                                        st.write("->",type_de_mesure[i])
-                                                        for cle,value in resultat[1][type_de_mesure[i]].items():
-                                                            st.write("*",cle,":",value)
+                                            st.session_state["univarie"]["quantitative"]["sous_onglet1"]["afficher"]=True
+                        if st.session_state["univarie"]["quantitative"]["sous_onglet1"]["afficher"]:                                            
+                             with partie2:
+                                for i in range(len(type_de_mesure)):
+                                    if table_bouleene[i]:
+                                        st.write("->",type_de_mesure[i])
+                                        for cle,value in resultat[1][type_de_mesure[i]].items():
+                                            st.write("*",cle,":",value)
 # SOUS ONGLET2 DE L'ONGLET QUANTITATIVE ,BRUTE
                         with sous_onglet_quanti_brute2:
                             st.markdown("***:red[Visualisation graphique des données]***")
@@ -119,7 +135,7 @@ with onglet1:
     
                             with vice_col1:
                                 with st.form(key="personnaliser",border=False):
-                                    st.markdown("**Personnalisation**")
+                                    st.caption("Personnaliser votre graphique")
                                     title=st.text_input("Titre du graphique")
                                     xlabel=st.text_input("Axe horizontal")
                                     ylabel=st.text_input("Axe vertical")
@@ -127,60 +143,63 @@ with onglet1:
                                     couleur=st.selectbox("Couleur des batons",["Couleur par défaut","Bleue","Jaune","Orange","Noire",
                                     "Verte","Violet","Rouge","Turquoise","Bordeaux","Argent","Saumon","Cyan","Marron","Or"])
                                     if st.form_submit_button("Afficher le graphique",width="stretch"):
-
-                                        #Changement des couleurs en couleurs reconnaissables par matplotlib
-                                        if couleur=="Couleur par défaut":
-                                            couleur=None
-                                        elif couleur=="Bleue":
-                                            couleur="blue"
-                                        elif couleur=="Jaune":
-                                            couleur="yellow"
-                                        elif couleur=="Noire":
-                                            couleur="black"
-                                        elif couleur=="Verte":
-                                            couleur="green"
-                                        elif couleur=="Orange":
-                                            couleur="orange"
-                                        elif couleur=="Violet":
-                                            couleur="#800080"
-                                        elif couleur=="Marron":
-                                            couleur="#A52A2A"
-                                        elif couleur=="Or":
-                                            couleur="#FFD700"
+                                        st.session_state["univarie"]["quantitative"]["sous_onglet2"]["afficher"]=True
+                        
+                        if st.session_state["univarie"]["quantitative"]["sous_onglet2"]["afficher"]:
+                                        
+                            #Changement des couleurs en couleurs reconnaissables par matplotlib
+                            if couleur=="Couleur par défaut":
+                                couleur=None
+                            elif couleur=="Bleue":
+                                couleur="blue"
+                            elif couleur=="Jaune":
+                                couleur="yellow"
+                            elif couleur=="Noire":
+                                couleur="black"
+                            elif couleur=="Verte":
+                                couleur="green"
+                            elif couleur=="Orange":
+                                couleur="orange"
+                            elif couleur=="Violet":
+                                couleur="#800080"
+                            elif couleur=="Marron":
+                                couleur="#A52A2A"
+                            elif couleur=="Or":
+                                couleur="#FFD700"
                     
-                                        elif couleur=="Turquoise":
-                                            couleur="#40E0D0"
-                                        elif couleur=="Bordeaux":
-                                            couleur="#800020"
-                                        elif couleur=="Argent":
-                                            couleur="#C0C0C0"
-                                        elif couleur=="Saumon":
-                                            couleur="#FA8072"
-                                        elif couleur=="Cyan":
-                                            couleur="#00FFFF"
-                                        else:
-                                            couleur="red"
+                            elif couleur=="Turquoise":
+                                couleur="#40E0D0"
+                            elif couleur=="Bordeaux":
+                                couleur="#800020"
+                            elif couleur=="Argent":
+                                couleur="#C0C0C0"
+                            elif couleur=="Saumon":
+                                couleur="#FA8072"
+                            elif couleur=="Cyan":
+                                couleur="#00FFFF"
+                            else:
+                                couleur="red"
 
-                                        #Atribution des valeurs
-                                        if title.strip()!="":
-                                            titlep=title.strip().capitalize()
-                                        else:
-                                            titlep="Représentation graphique des données"
-                                        if xlabel.strip()!="":
-                                            xlabelp=xlabel.strip().capitalize()
-                                        else:
-                                            xlabelp="X"
-                                        if ylabel.strip()!="":
-                                            ylabelp=ylabel.strip().capitalize()
-                                        else:
-                                            ylabelp="Y"
+                            #Atribution des valeurs
+                            if title.strip()!="":
+                                titlep=title.strip().capitalize()
+                            else:
+                                titlep="Représentation graphique des données"
+                            if xlabel.strip()!="":
+                                xlabelp=xlabel.strip().capitalize()
+                            else:
+                                xlabelp="X"
+                            if ylabel.strip()!="":
+                                ylabelp=ylabel.strip().capitalize()
+                            else:
+                                ylabelp="Y"
 
-                                        #Affichage du graphique alors
+                            #Affichage du graphique alors
 
-                                        resultat=brute_bar(donnees_validees,title=titlep,xlabel=xlabelp,ylabel=ylabelp,largeur=largeur,couleur=couleur)
-                                        with vice_col2:
-                                            st.pyplot(resultat)
-                                            plt.close()
+                            resultat=brute_bar(donnees_validees,title=titlep,xlabel=xlabelp,ylabel=ylabelp,largeur=largeur,couleur=couleur)
+                            with vice_col2:
+                                st.pyplot(resultat)
+                                plt.close()
     
 
                     else:
@@ -222,7 +241,7 @@ with onglet1:
                     #calcul de la reponse et puis l'affichage des resultats
                     donnees_validees=serie_unique(obs,eff)
                     resultat=destd_unique(donnees_validees)
-                    st.subheader("---------------------------Résultats---------------------")
+                    st.subheader("---Résultats---")
                     if resultat[0]==True and resultat[1] is not None:
 
 #SOUS ONGLET1 DE L'ONGLET QUANTITATIVE ,EFFECTIFS
@@ -243,27 +262,89 @@ with onglet1:
                                             val_bool=st.checkbox(tab_type[i])
                                             tab_bouleenne[i]=val_bool
                                         if st.form_submit_button("Valider",width="stretch"):
-                                            with part2:
-                                                for j in range(len(tab_type)):
-                                                    if tab_bouleenne[j]:
-                                                        st.write("->",tab_type[j])
-                                                        for mesure,var in resultat[1][tab_type[j]].items():
-                                                            st.write("*",mesure,":",var)
-                                                
-
-                                    
+                                            st.session_state["univarie"]["quantitative"]["sous_onglet1"]["afficher"]=True
+                        if st.session_state["univarie"]["quantitative"]["sous_onglet1"]["afficher"]:                    
+                            with part2:
+                                for j in range(len(tab_type)):
+                                    if tab_bouleenne[j]:
+                                        st.write("->",tab_type[j])
+                                        for mesure,var in resultat[1][tab_type[j]].items():
+                                            st.write("*",mesure,":",var)
+                                                                                   
 #SOUS ONGLET2 DE L'ONGLET QUANTITATIVE ,EFFECTIFS
                          #Visualisation graphique
 
                         with sous_onglet_quanti_eff2:
                             st.markdown("***:red[Visualisation graphique des données]***")
+                            sous_colonne_onglet_quanti_eff1,sous_colonne_onglet_quanti_eff2=st.columns([1,2],border=True)
+                            with sous_colonne_onglet_quanti_eff1:
+                                st.caption("Personnaliser votre graphique")
+                                with st.form(key="form_quanti_eff"):
+                                    title=st.text_input("Titre du graphique")
+                                    xlabel=st.text_input("Axe horizontal")
+                                    ylabel=st.text_input("Axe vertical")
+                                    largeur=st.slider("Largeur des batons",min_value=0.1,max_value=1.0,value=0.2)
+                                    couleur=st.selectbox("Couleur des batons",["Couleur par défaut","Bleue","Jaune","Orange","Noire",
+                                    "Verte","Violet","Rouge","Turquoise","Bordeaux","Argent","Saumon","Cyan","Marron","Or"])
+                                    if st.form_submit_button("Afficher le graphique",width="stretch"):
+                                        st.session_state["univarie"]["quantitative"]["sous_onglet2"]["afficher"]=True 
+                        if st.session_state["univarie"]["quantitative"]["sous_onglet2"]["afficher"]:                                      
+                                    #Convertion des couleurs
+                            if couleur=="Couleur par défaut":
+                                couleur=None
+                            elif couleur=="Bleue":
+                                couleur="blue"
+                            elif couleur=="Jaune":
+                                couleur="yellow"
+                            elif couleur=="Noire":
+                                couleur="black"
+                            elif couleur=="Verte":
+                                couleur="green"
+                            elif couleur=="Orange":
+                                couleur="orange"
+                            elif couleur=="Violet":
+                                couleur="#800080"
+                            elif couleur=="Marron":
+                                couleur="#A52A2A"
+                            elif couleur=="Or":
+                                couleur="#FFD700"
+                            
+                            elif couleur=="Turquoise":
+                                couleur="#40E0D0"
+                            elif couleur=="Bordeaux":
+                                couleur="#800020"
+                            elif couleur=="Argent":
+                                couleur="#C0C0C0"
+                            elif couleur=="Saumon":
+                                couleur="#FA8072"
+                            elif couleur=="Cyan":
+                                couleur="#00FFFF"
+                            else:
+                                couleur="red"
 
+                                        #Attribution des valeurs au graphique
+                            if title.strip()!="":
+                                titlep=title.strip().capitalize()
+                            else:
+                                titlep="Représentation graphique des données"
+                            if xlabel.strip()!="":
+                                xlabelp=xlabel.strip().capitalize()
+                            else:
+                                xlabelp="X"
+                            if ylabel.strip()!="":
+                                ylabelp=ylabel.strip().capitalize()
+                            else:
+                                ylabelp="Y"
+
+                                        #Affichage alors
+                            with sous_colonne_onglet_quanti_eff2:
+                               fig=eff_bar(donnees_validees,title=titlep,largeur=largeur,couleur=couleur,xlabel=xlabelp,ylabel=ylabelp)
+                               st.pyplot(fig)
+                               plt.close()
+                            
                     else:
                         with st.container(border=True):
                             st.error(resultat[1])
-
-
-
                 
 
 
@@ -330,8 +411,8 @@ with onglet1:
 with onglet2:
     colonne1,colonne2=st.columns([1,2],border=True)
     with colonne1:
-        choix_serie=st.radio("Format des données",["Série brute","Série avec effectifs","csv","Excel"],on_change=actualiser_etat2)
-        choix_importation=st.selectbox("Importation des données",["Manuelle","csv","Excel"],key="importation",on_change=actualiser_etat2)
+        choix_serie=st.radio("Format des données",["Série brute","Série avec effectifs","Format csv","Format xlsx"],on_change=actualiser_etat2)
+        choix_importation=st.selectbox("Importation des données",["Manuelle","Fichier csv","Fichier xlsx"],key="importation",on_change=actualiser_etat2)
         if st.button("Commencer l'opération",key="commencer2"):
             st.session_state["univarie"]["qualitative"]["column1"]["lancer"]=True
 
@@ -363,7 +444,9 @@ with onglet2:
 #SOUS ONGLET2 DE L'ONGLET QUALITATIF ,BRUTE                        
                         with sous_onglet_quali_brute2:
                             with st.container(border=True):
-                                st.markdown("***:red[Le diagramme qui montre la répartion des catégories]***")
+
+                                st.markdown("***:red[Fonctionnalité encours de développement]***")
+                                
                         
                         
                     else:
@@ -390,7 +473,7 @@ with onglet2:
                 st.write("Fonctionnalité encours de développement")
             pass
 
-        elif choix_serie=="Fichier csv":
+        elif choix_serie=="Format csv":
             with colonne2:
                 st.write("Fonctionnalité encours de développement")
             pass

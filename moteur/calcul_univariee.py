@@ -1,4 +1,5 @@
 import statistics as s
+import numpy as np
 from validation.validateur_univariee import quali_brute
 def destd_brute(element_de_la_validation):
     if element_de_la_validation[0]==True:
@@ -192,6 +193,59 @@ def quali_freq_brute(element_de_la_validation):
 
 def quali_freq_unique(element_de_la_validation):
     pass
+
+def tableau_statistique_brute_unique(element_de_la_validation):
+    if element_de_la_validation[0]==True:
+        tableau={}
+        if len(element_de_la_validation)==3:
+            #bloc d'instructions sur la serie de type eff
+            xi=np.array(element_de_la_validation[1])
+            ni=np.array(element_de_la_validation[2])
+            N=np.sum(xi)
+            moy=round(np.sum(xi*ni)/N,3)
+            Ni=[]
+            fi1=ni/N
+            fi=[float(round(x,3)) for x in fi1]
+            Fi=[]
+            f=0
+            n=0
+            for i in range(len(fi)):
+                f+=fi[i]
+                n+=ni[i]
+                Fi.append(f)
+                Ni.append(n)
+            nixi=ni*xi
+            nixi2=ni*xi*xi
+            nidi3=ni*(xi-moy)**3
+            nidi4=ni*(xi-moy)**4
+
+            #Attribuons les valeurs au tableau
+            tableau["xi"]=xi
+            tableau["ni"]=ni
+            tableau["Ni"]=Ni
+            tableau["fi"]=fi
+            tableau["Fi"]=Fi
+            tableau["nixi"]=nixi
+            tableau["nixi2"]=nixi2
+            tableau["ni(xi-mu)3"]=nidi3
+            tableau["ni(xi-mu)4"]=nidi4
+            
+
+
+        
+        
+        if len(element_de_la_validation)==2:
+            #bloc d'instructions sur la serie de type brute
+            pass
+
+
+
+
+
+        
+    else:
+        #bloc d'instructions de montrer les les erreurs lors de la saisie 
+        pass
    
 
 
